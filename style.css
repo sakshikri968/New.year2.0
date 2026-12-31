@@ -1,0 +1,252 @@
+:root{
+  --maroon-1:#7b1224;
+  --maroon-2:#540917;
+  --maroon-3:#2f040c;
+  --cream:#f6edd8;
+  --cream-card:#fffaf0;
+  --cream-paper:#efe3c6;
+  --espresso:#380b14;
+  --gold:#e8c47a;
+  --pink:#f59ab0;
+  --pink-dark:#d96280;
+  --tape:#e7cf98;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%;font-family:'DM Sans',system-ui,sans-serif;overflow-x:hidden;color:var(--cream)}
+body{
+  background:radial-gradient(ellipse at 50% 25%,var(--maroon-1) 0%,var(--maroon-2) 55%,var(--maroon-3) 100%);
+  transition:background .65s ease;
+}
+body.cream-bg{
+  background:radial-gradient(ellipse at 50% 20%,#fbf4e6 0%,#f0e4ca 100%);
+  color:var(--espresso);
+}
+#fxCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+
+.app{position:relative;z-index:1;min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:28px 18px 80px}
+.screen{
+  display:none;width:100%;max-width:460px;text-align:center;
+  animation:fadeIn .62s cubic-bezier(.22,.8,.28,1) both;
+}
+.screen.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+/* Typography */
+.pov{font-family:'Playfair Display',serif;font-size:17px;line-height:1.4;color:rgba(246,237,216,.92);margin-bottom:28px}
+.italic-lead{font-family:'Playfair Display',serif;font-style:italic;font-size:21px;color:var(--gold);margin-bottom:10px}
+.italic-sub{font-family:'Playfair Display',serif;font-style:italic;font-size:19px;color:var(--cream);margin-top:16px}
+.hero-serif{font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(30px,8vw,40px);line-height:1.14;color:var(--cream)}
+.hero-serif.dark{color:var(--espresso)}
+
+/* Buttons */
+.btn-cream{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  background:var(--cream);color:var(--espresso);
+  border:2px solid var(--gold);border-radius:999px;
+  padding:13px 28px;font-family:'Playfair Display',serif;font-weight:700;font-size:16px;
+  cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.3);
+  transition:transform .16s ease,background .18s ease,box-shadow .2s ease;
+}
+.btn-cream:hover{transform:translateY(-2px) scale(1.02);background:#fff9eb}
+.btn-cream:active{transform:scale(.97)}
+.btn-outline{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  background:transparent;color:var(--cream);
+  border:1.5px solid var(--gold);border-radius:999px;
+  padding:12px 28px;font-family:'Playfair Display',serif;font-weight:600;font-size:16px;
+  cursor:pointer;transition:transform .16s,background .18s;
+}
+.btn-outline:hover{background:rgba(246,237,216,.12);transform:translateY(-1px)}
+.btn-maroon{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  background:var(--maroon-2);color:var(--cream);
+  border:2px solid var(--gold);border-radius:999px;
+  padding:13px 28px;font-family:'Playfair Display',serif;font-weight:700;font-size:16px;
+  cursor:pointer;box-shadow:0 10px 24px rgba(84,9,23,.28);transition:transform .16s;
+}
+.btn-maroon:hover{transform:translateY(-2px)}
+.btn-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px;margin-top:26px}
+
+/* ===== 1. Opening Envelope ===== */
+.env-box{
+  position:relative;width:min(312px,84vw);height:196px;margin:0 auto 28px;
+  background:var(--cream-paper);border-radius:6px;
+  box-shadow:0 22px 48px rgba(0,0,0,.45);
+  cursor:pointer;overflow:visible;perspective:900px;
+}
+.env-card-slip{
+  position:absolute;left:18px;right:18px;top:14px;height:128px;
+  background:#fffaf0;border-radius:6px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',serif;font-style:italic;font-size:24px;color:var(--maroon-2);
+  box-shadow:0 4px 16px rgba(0,0,0,.18);
+  transition:transform .75s cubic-bezier(.22,.8,.28,1);
+  z-index:2;
+}
+.env-box.open .env-card-slip{transform:translateY(-64px)}
+.env-front{
+  position:absolute;inset:0;border-radius:6px;z-index:3;pointer-events:none;
+  background:linear-gradient(155deg,#f5ead0 0%,#ead9b3 50%,#e2cea1 100%);
+  clip-path:polygon(0 0,50% 54%,100% 0,100% 100%,0 100%);
+}
+.env-flap{
+  position:absolute;left:0;right:0;top:0;height:112px;z-index:4;
+  background:linear-gradient(180deg,#e9d6ab 0%,#dcc491 100%);
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  transform-origin:top center;
+  transition:transform .62s cubic-bezier(.22,.8,.28,1);
+}
+.env-box.open .env-flap{transform:rotateX(175deg);z-index:1}
+.env-seal{
+  position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);
+  width:52px;height:52px;border-radius:50%;z-index:5;
+  background:radial-gradient(circle at 35% 30%,#a91d36,#6e0f20);
+  color:#fff;font-size:20px;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 6px 14px rgba(0,0,0,.38);
+  transition:opacity .3s,transform .35s;
+}
+.env-box.open .env-seal{opacity:0;transform:translate(-50%,-50%) scale(.4)}
+
+/* ===== 3. Pink Gift Box ===== */
+.gift-stage{height:210px;display:flex;align-items:flex-end;justify-content:center;margin:10px auto 18px;cursor:pointer;position:relative}
+.gift-box{position:relative;width:154px;height:102px;background:var(--pink);border-radius:4px;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.gift-ribbon-v{position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);width:22px;background:#cbb170}
+.gift-lid{
+  position:absolute;left:-8px;right:-8px;top:-28px;height:30px;background:#f7abc0;border-radius:4px;
+  box-shadow:0 6px 14px rgba(0,0,0,.22);
+  transform-origin:right bottom;
+  transition:transform .72s cubic-bezier(.22,.8,.28,1);
+}
+.gift-bow{position:absolute;left:50%;top:-24px;transform:translateX(-50%);display:flex;align-items:flex-end;gap:2px}
+.bow-l,.bow-r{width:26px;height:20px;border:5px solid #e64964;border-radius:50% 50% 0 50%;transform:rotate(-18deg)}
+.bow-r{border-radius:50% 50% 50% 0;transform:rotate(18deg)}
+.gift-stage.open .gift-lid{transform:translate(30px,-42px) rotate(24deg)}
+.gift-reveal{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease;pointer-events:none}
+.gift-reveal.show{opacity:1;transform:translateY(0);pointer-events:auto}
+
+/* ===== 4. Taped Polaroids (Cream BG) ===== */
+.pol-stack{display:flex;flex-direction:column;align-items:center;gap:24px;margin:22px 0 26px}
+.pol-card{
+  position:relative;width:min(286px,84vw);background:#fffdf8;padding:12px 12px 22px;border-radius:4px;
+  box-shadow:0 16px 34px rgba(56,11,20,.18);
+  transition:transform .3s ease,opacity .5s ease,filter .6s ease;
+}
+.pol-card.blur-in{filter:blur(8px);opacity:.35;transform:scale(.95)}
+.pol-card.sharp{filter:blur(0);opacity:1}
+.pol-card:nth-child(odd){transform:rotate(-2deg)}
+.pol-card:nth-child(even){transform:rotate(1.8deg)}
+.pol-tape{
+  position:absolute;top:-11px;left:50%;transform:translateX(-50%) rotate(-1deg);
+  width:78px;height:22px;background:rgba(231,207,152,.82);
+  box-shadow:0 2px 6px rgba(0,0,0,.1);z-index:2;
+}
+.pol-img-wrap img,.pol-ph{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;border-radius:2px}
+.pol-ph{
+  background:linear-gradient(145deg,#fdeef1,#f7d8df);color:#6e1d2f;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  font-family:'Caveat',cursive;font-size:24px;
+}
+.pol-cap{margin-top:10px;font-family:'Caveat',cursive;font-size:23px;color:var(--espresso)}
+
+/* ===== 5. Letter Envelope & Notebook Paper ===== */
+.mini-env{
+  width:min(230px,70vw);height:132px;margin:26px auto;
+  background:var(--cream-paper);border-radius:6px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',serif;font-style:italic;font-size:22px;color:var(--maroon-2);
+  transform:rotate(0deg);cursor:pointer;
+  box-shadow:0 18px 40px rgba(0,0,0,.42);
+  transition:transform .25s ease;
+}
+.mini-env:hover{transform:rotate(0) scale(1.04)}
+.notebook{
+  background:
+    repeating-linear-gradient(180deg,transparent 0px,transparent 31px,rgba(123,18,36,.16) 32px),
+    #fbf4e4;
+  color:var(--espresso);
+  border-radius:8px;padding:24px 22px 26px;text-align:left;
+  box-shadow:0 22px 54px rgba(0,0,0,.45);
+  max-height:66vh;overflow-y:auto;
+}
+.notebook-text{
+  font-family:'Caveat',cursive;font-size:23px;line-height:32px;color:#3d1019;white-space:pre-wrap;
+}
+.notebook-sign{
+  margin-top:14px;text-align:right;font-family:'Caveat',cursive;font-size:27px;font-weight:600;color:var(--maroon-1);
+}
+.met-badge{
+  margin-top:14px;text-align:center;font-family:'Playfair Display',serif;font-style:italic;
+  font-size:14px;color:rgba(246,237,216,.84);
+}
+
+/* ===== 6. Tap to Develop Polaroid ===== */
+.dev-polaroid{
+  width:min(276px,80vw);background:#fffdf8;padding:12px 12px 24px;margin:26px auto 18px;
+  border-radius:4px;box-shadow:0 20px 54px rgba(0,0,0,.55),0 0 42px rgba(246,237,216,.16);
+  cursor:pointer;transform:rotate(-1.5deg);transition:transform .3s ease;
+}
+.dev-polaroid:hover{transform:rotate(0) scale(1.02)}
+.dev-frame{
+  position:relative;width:100%;aspect-ratio:1/1;border-radius:2px;overflow:hidden;
+  background:#fbf6e8;display:flex;align-items:center;justify-content:center;
+}
+.dev-frame img,.dev-frame .pol-ph{
+  width:100%;height:100%;object-fit:cover;
+  opacity:0;filter:blur(22px) brightness(1.6) saturate(.4);
+  transition:opacity 1.6s ease,filter 2s ease;
+}
+.dev-polaroid.developed .dev-frame img,
+.dev-polaroid.developed .dev-frame .pol-ph{
+  opacity:1;filter:blur(0) brightness(1) saturate(1);
+}
+.dev-hint-overlay{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',serif;font-style:italic;font-size:17px;color:#6e4b52;
+  transition:opacity .5s ease;pointer-events:none;
+}
+.dev-polaroid.developed .dev-hint-overlay{opacity:0}
+.dev-cap{margin-top:12px;font-family:'Caveat',cursive;font-size:24px;color:var(--espresso);min-height:28px}
+.year-big{font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(54px,15vw,76px);color:var(--gold);line-height:1;letter-spacing:.08em;text-shadow:0 6px 26px rgba(232,196,122,.35)}
+.after-dev{opacity:0;transform:translateY(12px);transition:opacity .65s ease,transform .65s ease;pointer-events:none}
+.after-dev.show{opacity:1;transform:translateY(0);pointer-events:auto}
+
+/* ===== 8. Grand Finale ===== */
+.final-photo{
+  width:min(330px,88vw);margin:0 auto 22px;border-radius:10px;overflow:hidden;
+  background:#fffdf8;padding:8px;box-shadow:0 22px 54px rgba(0,0,0,.55);
+}
+.final-photo img,.final-photo .pol-ph{width:100%;aspect-ratio:4/4.2;object-fit:cover;border-radius:6px;display:block}
+.final-msg{font-family:'Playfair Display',serif;font-style:italic;font-size:17px;line-height:1.62;color:rgba(246,237,216,.92);max-width:360px;margin:14px auto}
+.final-next{font-family:'Playfair Display',serif;font-weight:700;font-size:21px;color:var(--gold);margin:14px 0}
+.final-foot{font-size:13.5px;color:rgba(246,237,216,.78);margin:16px 0 12px}
+
+/* ===== Cute No Modal ===== */
+.no-modal{
+  position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;
+  padding:20px;background:rgba(25,3,8,.68);backdrop-filter:blur(4px);
+}
+.no-modal.show{display:flex;animation:fadeIn .25s ease both}
+.no-card{
+  background:#fffdf8;color:var(--espresso);border-radius:20px;padding:24px 22px 22px;
+  width:min(320px,90vw);text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.55);
+}
+.no-title{font-family:'Caveat',cursive;font-weight:700;font-size:34px;color:var(--maroon-1);margin-bottom:6px}
+.no-art{margin:4px 0 6px}
+.no-sub{font-family:'Playfair Display',serif;font-style:italic;font-size:17px;color:#5c1b29;margin-bottom:16px}
+.no-card .btn-cream{background:var(--maroon-2);color:var(--cream);border-color:var(--gold)}
+
+/* Floating Music Button */
+.music-fab{
+  position:fixed;right:18px;bottom:18px;z-index:40;
+  width:46px;height:46px;border-radius:50%;
+  background:rgba(47,4,12,.72);color:var(--gold);
+  border:1.5px solid rgba(232,196,122,.7);
+  font-size:19px;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.38);backdrop-filter:blur(6px);
+  transition:transform .16s ease,background .2s ease;
+}
+.music-fab.playing{background:var(--maroon-1);color:#fff;animation:spinSlow 6s linear infinite}
+@keyframes spinSlow{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.music-fab:hover{transform:scale(1.06)}
+
+.no-gif{width:190px;max-width:100%;height:auto;border-radius:14px;display:block;margin:6px auto 10px;box-shadow:0 8px 20px rgba(56,11,20,.22)}
