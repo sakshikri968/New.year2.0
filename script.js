@@ -2,8 +2,8 @@
 //  ✏️  SIRF YAHAN APNE NAAM, DATE AUR LETTER EDIT KARO
 // =========================================================
 const CONFIG = {
-  partnerName: 'My Love',          // Unka naam (e.g. 'Sakshi')
-  yourName: 'Always Yours',        // Apna naam (e.g. 'Krishna')
+  partnerName: 'meri bacchi',          // Unka naam (e.g. 'Sakshi')
+  yourName: 'Your khadus pat',        // Apna naam (e.g. 'Krishna')
   metDate: '2024-06-03',           // YYYY-MM-DD (03 June 2024)
 
   // Apni 4 photos 'photos/' folder me inhi naamon se rakho:
@@ -28,7 +28,7 @@ I promise to always care for you, stand by your side, and make you feel loved.
 
 As we step into another beautiful year, I just want to thank you for making my life so much more beautiful with your presence. I wish this New Year brings us countless reasons to smile, endless beautiful memories, and a love that grows stronger with every passing day.
 
-Here's to another year of us, together, happy and in love. Happy New Year, my adorable darling!`,
+Here's to another year of us, together, happy and in love. Happy New Year, my adorable darling❤️🧿♾️`,
 
   finalMessage: `Here's to more memories, more laughs, more late-night talks, more everything.`
 };
